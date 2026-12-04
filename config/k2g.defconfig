@@ -1,0 +1,6 @@
+# K2G 单机型最小配置；make defconfig 会自动补全依赖与默认包
+CONFIG_TARGET_ramips=y
+CONFIG_TARGET_ramips_mt7620=y
+CONFIG_TARGET_DEVICE_ramips_mt7620_DEVICE_phicomm_k2g=y
+CONFIG_TARGET_DEVICE_PACKAGES_ramips_mt7620_DEVICE_phicomm_k2g=""
+CONFIG_TARGET_PER_DEVICE_ROOTFS=y

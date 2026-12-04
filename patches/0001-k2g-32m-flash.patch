@@ -1,0 +1,22 @@
+--- a/target/linux/ramips/dts/mt7620a_phicomm_k2g.dts
++++ b/target/linux/ramips/dts/mt7620a_phicomm_k2g.dts
+@@ -14,7 +14,7 @@
+ 
+ 	partition@a0000 {
+ 		compatible = "denx,uimage";
+-		reg = <0xa0000 0x760000>;
++		reg = <0xa0000 0x1f60000>;
+ 		label = "firmware";
+ 	};
+ };
+--- a/target/linux/ramips/image/mt7620.mk
++++ b/target/linux/ramips/image/mt7620.mk
+@@ -977,7 +977,7 @@
+ 
+ define Device/phicomm_k2g
+   SOC := mt7620a
+-  IMAGE_SIZE := 7552k
++  IMAGE_SIZE := 32128k
+   DEVICE_VENDOR := Phicomm
+   DEVICE_MODEL := K2G
+   DEVICE_PACKAGES := kmod-mt76x2
