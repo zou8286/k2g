@@ -5,7 +5,8 @@ on:
   workflow_dispatch:
 
 env:
-  OPENWRT_BRANCH: openwrt-23.05
+  # 锁 23.05.6 定点 tag，避免分支滚动带来未知差异
+  OPENWRT_BRANCH: v23.05.6
   PROFILE: phicomm_k2g
 
 jobs:
@@ -46,7 +47,9 @@ jobs:
         run: |
           cp ../config/k2g.defconfig .config
           make defconfig
-          grep -E "TARGET_DEVICE_ramips_mt7620_DEVICE_phicomm_k2g" .config
+          grep -E "TARGET_DEVICE_ramips_mt7620_DEVICE_phicomm_k2g" .config || { echo "!! K2G not selected; current DEVICE symbols:"; grep "TARGET_DEVICE_" .config; exit 1; }
+          echo "=== 5G driver selected? ==="
+          grep "CONFIG_PACKAGE_kmod-mt76x2" .config || { echo "!! kmod-mt76x2 not selected"; exit 1; }
 
       - name: Compile firmware
         working-directory: openwrt
